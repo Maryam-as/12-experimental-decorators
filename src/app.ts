@@ -202,15 +202,72 @@ const buttonEl = document.querySelector('button')!;
 buttonEl.addEventListener('click', printer.showMessage);
 
 /**
- * Experimental TypeScript decorators
- * Demonstrates validation with decorators
+ * Configuration object that stores validation rules
+ * for each class and its properties.
+ *
+ * Structure:
+ * {
+ *   ClassName: {
+ *     propertyName: ['required', 'positive']
+ *   }
+ * }
  */
 
-function Required() {}
+interface ValidatorConfig {
+  [property: string]: {
+    [validatableProp: string]: string[]; // e.g. ['required', 'positive']
+  };
+}
 
-function PositiveNumber() {}
+// Central registry where all validators are stored
+const registeredValidators: ValidatorConfig = {};
 
-function validate(obj: object) {}
+/**
+ * Property decorator that registers a "required" validation rule
+ * for the decorated property.
+ */
+function Required(target: any, propName: string) {
+  registeredValidators[target.constructor.name] = {
+    [propName]: ['required'],
+  };
+}
+
+/**
+ * Property decorator that registers a "positive" validation rule
+ * for the decorated property.
+ */
+function PositiveNumber(target: any, propName: string) {
+  registeredValidators[target.constructor.name] = {
+    [propName]: ['positive'],
+  };
+}
+
+/**
+ * Runs validation for an object based on the rules
+ * registered via decorators.
+ */
+function validate(obj: any) {
+  const objValidatorConfig = registeredValidators[obj.constructor.name];
+
+  // If no validators are registered, consider the object valid
+  if (!objValidatorConfig) {
+    return true;
+  }
+
+  // Iterate over all properties and their validators
+  for (const prop in objValidatorConfig) {
+    for (const validator of objValidatorConfig[prop]) {
+      switch (validator) {
+        case 'required':
+          return !!obj[prop];
+        case 'positive':
+          return obj[prop] > 0;
+      }
+    }
+  }
+
+  return true;
+}
 
 class Course {
   @Required
@@ -246,4 +303,6 @@ courseFormEl.addEventListener('submit', event => {
     alert('Invalid input, please try again!');
     return;
   }
+
+  console.log(createdCourse);
 });
