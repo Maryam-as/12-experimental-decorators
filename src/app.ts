@@ -17,14 +17,22 @@ function Logger(logString: string) {
 function WithTemplate(template: string, hookId: string) {
   console.log('TEMPLATE FACTORY');
   // The actual decorator function
-  return function (constructor: any) {
-    console.log('Rendering template');
-    const hookElement = document.getElementById(hookId);
-    const p = new constructor();
-    if (hookElement) {
-      hookElement.innerHTML = template;
-      hookElement.querySelector('h1')!.textContent = p.name;
-    }
+  return function <T extends { new (...args: any[]): { name: string } }>(
+    originalConstructor: T
+  ) {
+    return class extends originalConstructor {
+      // Capture constructor arguments but intentionally do not forward them
+      // (in real-world usage, you would usually pass them to super(...args))
+      constructor(..._: any[]) {
+        super();
+        console.log('Rendering template');
+        const hookElement = document.getElementById(hookId);
+        if (hookElement) {
+          hookElement.innerHTML = template;
+          hookElement.querySelector('h1')!.textContent = this.name;
+        }
+      }
+    };
   };
 }
 
