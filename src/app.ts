@@ -58,11 +58,30 @@ function Log(target: any, propertyName: string | symbol) {
   console.log(propertyName);
 }
 
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates an accessor decorator
+ */
+
+// An accessor decorator receives three arguments:
+// 1) The target:
+//    - For an instance accessor: the prototype of the class
+//    - For a static accessor: the class constructor
+// 2) The property name of the accessor
+// 3) The property descriptor (PropertyDescriptor)
+function Log2(target: any, name: string, descriptor: PropertyDescriptor) {
+  console.log('Accessor decorator');
+  console.log(target);
+  console.log(name);
+  console.log(descriptor);
+}
+
 class Product {
   @Log
   title: string;
   private _price: number;
 
+  @Log2
   set price(val: number) {
     if (val > 0) {
       this._price = val;
