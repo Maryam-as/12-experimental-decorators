@@ -228,6 +228,10 @@ const registeredValidators: ValidatorConfig = {};
  */
 function Required(target: any, propName: string) {
   registeredValidators[target.constructor.name] = {
+    // Preserve any existing validators for this class
+    // to avoid overwriting previously registered rules
+    ...registeredValidators[target.constructor.name],
+    // Add or update the validation rules for this specific property
     [propName]: ['required'],
   };
 }
@@ -238,6 +242,10 @@ function Required(target: any, propName: string) {
  */
 function PositiveNumber(target: any, propName: string) {
   registeredValidators[target.constructor.name] = {
+    // Merge with existing validators registered for the class
+    // so multiple decorators can coexist
+    ...registeredValidators[target.constructor.name],
+    // Register the "positive" validation rule for this property
     [propName]: ['positive'],
   };
 }
