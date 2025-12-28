@@ -153,9 +153,41 @@ const p1 = new Product('book 1', 19);
 
 const p2 = new Product('book 2', 29);
 
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates a method decorator that automatically binds
+ * the method to the instance it belongs to.
+ */
+
+// We ignore the first two parameters (target and methodName)
+// because we don’t need them in this decorator, using `_` and `_2` as placeholders
+function Autobind(
+  _: any,
+  _2: string | symbol | number,
+  descriptor: PropertyDescriptor
+) {
+  // Save the original method
+  const originalMethod = descriptor.value;
+
+  // Create a new property descriptor that will bind 'this' automatically
+  const adjustedDescriptor: PropertyDescriptor = {
+    configurable: true,
+    enumerable: false, // method should not appear in enumeration
+    get() {
+      // 'this' refers to the instance the method is called on
+      // Bind the original method to the current instance
+      const boundFn = originalMethod.bind(this);
+      return boundFn;
+    },
+  };
+
+  return adjustedDescriptor;
+}
+
 class Printer {
   message = 'This works!';
 
+  @Autobind // Automatically binds this.showMessage to the Printer instance
   showMessage() {
     console.log(this.message);
   }
@@ -165,4 +197,6 @@ const printer = new Printer();
 
 const buttonEl = document.querySelector('button')!;
 
+// We can pass the method directly as an event handler
+// without worrying about 'this' losing context
 buttonEl.addEventListener('click', printer.showMessage);
