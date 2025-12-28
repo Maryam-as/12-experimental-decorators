@@ -15,12 +15,12 @@ function Logger(logString: string) {
 // A more useful decorator factory
 function WithTemplate(template: string, hookId: string) {
   // The actual decorator function
-  // The decorator still receives the class constructor,
-  // but we name it `_` to indicate that it is intentionally unused
-  return function (_: Function) {
+  return function (constructor: any) {
     const hookElement = document.getElementById(hookId);
+    const p = new constructor();
     if (hookElement) {
       hookElement.innerHTML = template;
+      hookElement.querySelector('h1')!.textContent = p.name;
     }
   };
 }
