@@ -98,6 +98,24 @@ function Log3(
   console.log(descriptor);
 }
 
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates a parameter decorator
+ */
+
+// A parameter decorator receives three arguments:
+// 1) The target:
+//    - For an instance method: the prototype of the class
+//    - For a static method: the class constructor
+// 2) The method name (string or symbol, or undefined for constructor parameters)
+// 3) The zero-based index of the parameter in the function signature
+function Log4(target: any, name: string | symbol, position: number) {
+  console.log('Parameter decorator');
+  console.log(target);
+  console.log(name);
+  console.log(position);
+}
+
 class Product {
   @Log
   title: string;
@@ -118,7 +136,7 @@ class Product {
   }
 
   @Log3
-  getPriceWithTax(tax: number) {
+  getPriceWithTax(@Log4 tax: number) {
     return this._price * (1 + tax);
   }
 }
