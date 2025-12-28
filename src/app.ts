@@ -152,3 +152,17 @@ class Product {
 const p1 = new Product('book 1', 19);
 
 const p2 = new Product('book 2', 29);
+
+class Printer {
+  message = 'This works!';
+
+  showMessage() {
+    console.log(this.message);
+  }
+}
+
+const printer = new Printer();
+
+const buttonEl = document.querySelector('button')!;
+
+buttonEl.addEventListener('click', printer.showMessage);
