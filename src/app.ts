@@ -200,3 +200,37 @@ const buttonEl = document.querySelector('button')!;
 // We can pass the method directly as an event handler
 // without worrying about 'this' losing context
 buttonEl.addEventListener('click', printer.showMessage);
+
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates validation with decorators
+ */
+
+class Course {
+  title: string;
+  price: number;
+
+  constructor(t: string, p: number) {
+    this.title = t;
+    this.price = p;
+  }
+}
+
+const courseFormEl = document.querySelector('form')!;
+
+courseFormEl.addEventListener('submit', event => {
+  event.preventDefault();
+
+  // const fd = new FormData(event.target as HTMLFormElement);
+  // const data = Object.fromEntries(fd.entries());
+  // const title = data.title as string;
+  // const price = +data.price;
+
+  const titleEl = document.getElementById('title') as HTMLInputElement;
+  const priceEl = document.getElementById('price') as HTMLInputElement;
+
+  const title = titleEl.value;
+  const price = +priceEl.value;
+
+  const createdCourse = new Course(title, price);
+});
