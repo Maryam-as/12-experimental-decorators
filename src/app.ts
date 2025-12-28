@@ -254,19 +254,29 @@ function validate(obj: any) {
     return true;
   }
 
+  // Track overall validity across all properties and validators
+  // Starts as true and is updated using logical AND (&&)
+  let isValid = true;
+
   // Iterate over all properties and their validators
   for (const prop in objValidatorConfig) {
+    console.log(prop);
     for (const validator of objValidatorConfig[prop]) {
       switch (validator) {
         case 'required':
-          return !!obj[prop];
+          // Property must have a truthy value
+          isValid = isValid && !!obj[prop];
+          break;
         case 'positive':
-          return obj[prop] > 0;
+          // Property value must be greater than zero
+          isValid = isValid && obj[prop] > 0;
+          break;
       }
     }
   }
 
-  return true;
+  // Final validation result after checking all rules
+  return isValid;
 }
 
 class Course {
