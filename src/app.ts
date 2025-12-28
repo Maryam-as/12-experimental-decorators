@@ -76,6 +76,28 @@ function Log2(target: any, name: string, descriptor: PropertyDescriptor) {
   console.log(descriptor);
 }
 
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates a method decorator
+ */
+
+// A method decorator receives three arguments:
+// 1) The target:
+//    - For an instance method: the prototype of the class
+//    - For a static method: the class constructor
+// 2) The method name (string or symbol)
+// 3) The method's property descriptor (PropertyDescriptor)
+function Log3(
+  target: any,
+  name: string | symbol,
+  descriptor: PropertyDescriptor
+) {
+  console.log('Method decorator');
+  console.log(target);
+  console.log(name);
+  console.log(descriptor);
+}
+
 class Product {
   @Log
   title: string;
@@ -95,6 +117,7 @@ class Product {
     this._price = p;
   }
 
+  @Log3
   getPriceWithTax(tax: number) {
     return this._price * (1 + tax);
   }
