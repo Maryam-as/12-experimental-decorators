@@ -1,15 +1,18 @@
 /**
  * Experimental TypeScript decorators
- * Demonstrates a class decorator
+ * Demonstrates a decorator factory
  */
 
-// A class decorator receives the class constructor function as its only argument
-function Logger(constructor: Function) {
-  console.log('Logging...');
-  console.log(constructor);
+// A decorator factory returns a decorator function,
+// allowing configuration via arguments
+function Logger(logString: string) {
+  return function (constructor: Function) {
+    console.log(logString);
+    console.log(constructor);
+  };
 }
 
-@Logger
+@Logger('LOGGING - PERSON')
 class Person {
   name = 'Max';
 
