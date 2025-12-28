@@ -42,7 +42,24 @@ class Person {
 const pers = new Person();
 console.log(pers);
 
+/**
+ * Experimental TypeScript decorators
+ * Demonstrates a property decorator
+ */
+
+// A property decorator receives two arguments:
+// 1) The target:
+//    - For an instance property: the prototype of the class
+//    - For a static property: the class constructor
+// 2) The property name (string or symbol)
+function Log(target: any, propertyName: string | symbol) {
+  console.log('Property decorator');
+  console.log(target);
+  console.log(propertyName);
+}
+
 class Product {
+  @Log
   title: string;
   private _price: number;
 
